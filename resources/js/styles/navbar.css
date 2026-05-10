@@ -1,0 +1,242 @@
+/* ── Google Font for wordmark ── */
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&display=swap");
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(8, 24, 24, 0.75);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  transition: all 0.3s ease;
+}
+
+.navbar.scrolled {
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.24);
+}
+
+.navbar__inner {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--nav-height, 76px);
+}
+
+/* ── Logo wrapper: icon on top, text below ── */
+.navbar__logo {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 2px;
+  text-decoration: none;
+  flex-shrink: 0;
+  padding: 6px 0;
+}
+
+.navbar__logo-icon {
+  height: 86px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  transform: translateY(8px);
+}
+
+/* ── Text block ── */
+.navbar__logo-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+
+/* ── Wordmark: UNI-CODE ── */
+.navbar__logo-wordmark {
+  display: flex;
+  align-items: center;
+  font-family: "Orbitron", monospace;
+  font-weight: 900;
+  font-size: clamp(0.7rem, 2vw, 1rem);
+  letter-spacing: 0.1em;
+  line-height: 1;
+}
+
+.navbar__logo-uni,
+.navbar__logo-de {
+  color: #ffffff;
+}
+
+/* The highlighted "O" — olive box like in the image */
+.navbar__logo-o {
+  color: #ffffff;
+  background-color: #b8ce34;
+  padding: 1px 3px;
+  margin: 0 1px;
+  line-height: 1.15;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid #b8ce34;
+}
+
+/* ── Tagline ── */
+.navbar__logo-tagline {
+  color: #ffffff;
+  font-family: "Georgia", "Times New Roman", serif;
+  font-weight: 400;
+  font-size: clamp(0.38rem, 1vw, 0.52rem);
+  letter-spacing: 0.22em;
+  white-space: nowrap;
+  text-transform: none;
+}
+
+/* ── Mobile menu ── */
+.navbar__menu {
+  position: absolute;
+  top: var(--nav-height, 76px);
+  left: 0.75rem;
+  right: 0.75rem;
+  background: rgba(11, 30, 30, 0.95);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+  display: none;
+  flex-direction: column;
+  gap: 0.75rem;
+  animation: fadeDown 0.3s ease;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.3);
+}
+
+.navbar__menu.open {
+  display: flex;
+}
+
+.navbar__menu a {
+  color: var(--color-dark);
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 0.45rem 0.2rem;
+  position: relative;
+  transition: all 0.25s ease;
+}
+
+.navbar__menu a::after {
+  content: "";
+  position: absolute;
+  left: 0.2rem;
+  bottom: -3px;
+  width: 0%;
+  height: 2px;
+  background: var(--color-accent);
+  transition: width 0.25s ease;
+}
+
+.navbar__menu a:hover {
+  color: var(--color-accent);
+}
+
+.navbar__menu a:hover::after {
+  width: 100%;
+}
+
+/* ── Hamburger ── */
+.navbar__toggle {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.navbar__toggle span {
+  display: block;
+  height: 2px;
+  width: 22px;
+  margin: 0 auto;
+  background-color: var(--color-dark);
+  transition: all 0.3s ease;
+  border-radius: 2px;
+}
+
+.navbar__toggle.open span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.navbar__toggle.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.navbar__toggle.open span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* ── Desktop ── */
+@media (min-width: 768px) {
+  .navbar__toggle {
+    display: none;
+  }
+
+  .navbar__menu {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    gap: clamp(1rem, 2vw, 1.45rem);
+    backdrop-filter: none;
+    box-shadow: none;
+    border-radius: 0;
+    animation: none;
+  }
+
+  .navbar__menu a {
+    font-size: 0.92rem;
+    padding: 0.2rem 0;
+  }
+
+  .navbar__logo-icon {
+    /* height: 52px; */
+  }
+
+  .navbar__logo-wordmark {
+    font-size: clamp(0.85rem, 1.8vw, 1.1rem);
+  }
+
+  .navbar__logo-tagline {
+    font-size: clamp(0.42rem, 0.9vw, 0.56rem);
+  }
+}
+
+/* ── Very small phones ── */
+@media (max-width: 380px) {
+  .navbar__logo-icon {
+    height: 34px;
+    transform: translateY(2px);
+  }
+
+  .navbar__logo-wordmark {
+    font-size: 0.6rem;
+  }
+
+  .navbar__logo-tagline {
+    font-size: 0.32rem;
+    letter-spacing: 0.15em;
+  }
+}
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

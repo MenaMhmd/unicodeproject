@@ -1,0 +1,12 @@
+@import 'tailwindcss';
+@import '../js/styles/global.css';
+@import '../js/styles/hero.css';
+@import '../js/styles/navbar.css';
+@import '../js/styles/about.css';
+@import '../js/styles/vision.css';
+@import '../js/styles/services.css';
+@import '../js/styles/team.css';
+@import '../js/styles/collaborators.css';
+@import '../js/styles/certificates.css';
+@import '../js/styles/contact.css';
+@import '../js/styles/footer.css';
